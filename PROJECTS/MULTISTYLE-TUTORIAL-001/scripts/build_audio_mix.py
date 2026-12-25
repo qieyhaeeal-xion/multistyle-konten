@@ -135,6 +135,76 @@ def read_wav_mono_float(path: Path) -> tuple[list[float], int]:
     return mono, sr
 
 
+def read_wav_stereo_float(path: Path) -> tuple[list[float], list[float], int]:
+    with wave.open(str(path), "rb") as w:
+        ch = w.getnchannels()
+        sw = w.getsampwidth()
+        sr = w.getframerate()
+        nf = w.getnframes()
+        raw = w.readframes(nf)
+    if sw != 2:
+        raise ValueError(f"Expected 16-bit PCM WAV, got {sw * 8}-bit: {path}")
+    ints = struct.unpack(f"<{nf * ch}h", raw)
+    if ch == 1:
+        mono = [x / 32768.0 for x in ints]
+        return mono, list(mono), sr
+    left = [ints[2 * i] / 32768.0 for i in range(nf)]
+    right = [ints[2 * i + 1] / 32768.0 for i in range(nf)]
+    return left, right, sr
+
+
+def compute_smooth_duck_envelope(vo_mono: list[float], total_samples: int, sr: int = SR) -> list[float]:
+    """Compute smooth broadcast ducking gain envelope (block RMS + exponential attack/release).
+
+    Target gains (for BGM RMS ~ -16 dBFS vs VO RMS ~ -19.4 dBFS):
+      - Speech active: 0.105 (~ -19.6 dB -> BGM ~ -35.7 dBFS, ~16 dB below VO)
+      - Pauses / outro: 0.195 (~ -14.2 dB -> BGM ~ -30.3 dBFS, warm gentle bloom)
+    """
+    hop = int(sr * 0.020)  # 20ms blocks (960 samples)
+    n_blocks = (total_samples + hop - 1) // hop
+    vo_len = len(vo_mono)
+
+    # Exponential smoothing coefficients per 20ms hop
+    alpha_attack = 1.0 - math.exp(-0.020 / 0.075)   # ~75ms smooth dip when speech starts
+    alpha_release = 1.0 - math.exp(-0.020 / 0.520)  # ~520ms gentle bloom during pauses
+
+    gain_speech = 0.105
+    gain_pause = 0.195
+    cur_gain = gain_pause
+    block_gains = [gain_pause] * n_blocks
+
+    for b in range(n_blocks):
+        s0 = b * hop
+        s1 = min(vo_len, s0 + hop)
+        if s1 > s0:
+            sq = 0.0
+            for j in range(s0, s1):
+                v = vo_mono[j]
+                sq += v * v
+            rms = math.sqrt(sq / (s1 - s0))
+        else:
+            rms = 0.0
+
+        # Speech presence threshold (~ -38 dBFS RMS)
+        speech_active = rms > 0.0125
+        target = gain_speech if speech_active else gain_pause
+        alpha = alpha_attack if target < cur_gain else alpha_release
+        cur_gain += (target - cur_gain) * alpha
+        block_gains[b] = cur_gain
+
+    # Linearly interpolate block gains to per-sample smoothness (zero zipper noise)
+    env = [gain_pause] * total_samples
+    for b in range(n_blocks):
+        g0 = block_gains[b]
+        g1 = block_gains[min(n_blocks - 1, b + 1)]
+        s0 = b * hop
+        s1 = min(total_samples, s0 + hop)
+        span = max(1, s1 - s0)
+        for i in range(s0, s1):
+            env[i] = g0 + (g1 - g0) * ((i - s0) / span)
+    return env
+
+
 def write_stereo_wav(path: Path, left: list[float], right: list[float], sr: int = SR) -> tuple[float, float]:
     path.parent.mkdir(parents=True, exist_ok=True)
     n = len(left)
@@ -199,7 +269,7 @@ def main() -> int:
 
     sfx_peak, sfx_rms = write_stereo_wav(sfx_path, sfx_l, sfx_r, SR)
 
-    # 2) Mix VO (exact natural timing, zero stretching) + subtle procedural SFX
+    # 2) Mix Priority 1 VO (exact natural timing, zero stretching) + Priority 2 procedural SFX
     mix_l = list(sfx_l)
     mix_r = list(sfx_r)
     vo_len = min(len(vo_mono), total_samples)
@@ -207,33 +277,40 @@ def main() -> int:
         mix_l[i] += vo_mono[i]
         mix_r[i] += vo_mono[i]
 
-    # Optional external BGM (only mixed if user provides audio/music/tutorial_bgm.wav)
+    # 3) Mix Priority 3 Stereo BGM with smooth RMS envelope-follower ducking & clean fades
     bgm_mixed = False
+    bgm_ducked_rms_db = None
     if bgm_path.is_file():
-        bgm_mono, bgm_sr = read_wav_mono_float(bgm_path)
-        if bgm_sr == SR:
-            fade_in = int(SR * 2.0)
-            fade_out = int(SR * 2.5)
-            bgm_len = len(bgm_mono)
-            for i in range(total_samples):
-                s = bgm_mono[i % bgm_len]
-                # Smooth fade in/out + gentle ducking (-16 dB) under VO
-                env = 1.0
-                if i < fade_in:
-                    env *= i / fade_in
-                if i > total_samples - fade_out:
-                    env *= max(0.0, (total_samples - i) / fade_out)
-                vo_active = i < vo_len and abs(vo_mono[i]) > 0.015
-                duck = 0.14 if vo_active else 0.24
-                mix_l[i] += s * env * duck
-                mix_r[i] += s * env * duck
-            bgm_mixed = True
+        bgm_l, bgm_r, bgm_sr = read_wav_stereo_float(bgm_path)
+        if bgm_sr != SR:
+            raise ValueError(f"Expected 48 kHz BGM, got {bgm_sr} Hz: {bgm_path}")
+        duck_env = compute_smooth_duck_envelope(vo_mono, total_samples, SR)
+        bgm_len = len(bgm_l)
+        fade_in = int(SR * 1.6)
+        fade_out = int(SR * 2.5)
+        bgm_sq = 0.0
+        for i in range(total_samples):
+            bl = bgm_l[i] if i < bgm_len else 0.0
+            br = bgm_r[i] if i < bgm_len else 0.0
+            fade = 1.0
+            if i < fade_in:
+                fade *= math.sin(0.5 * math.pi * (i / fade_in))
+            if i > total_samples - fade_out:
+                fade *= math.cos(0.5 * math.pi * ((i - (total_samples - fade_out)) / fade_out))
+            g = duck_env[i] * fade
+            dl = bl * g
+            dr = br * g
+            bgm_sq += dl * dl + dr * dr
+            mix_l[i] += dl
+            mix_r[i] += dr
+        bgm_rms = math.sqrt(bgm_sq / (2 * total_samples))
+        bgm_ducked_rms_db = round(20.0 * math.log10(bgm_rms), 2) if bgm_rms > 0 else -120.0
+        bgm_mixed = True
 
     mix_peak, mix_rms = write_stereo_wav(mix_path, mix_l, mix_r, SR)
 
-    # Update manifest audio status honestly
     manifest["audio"]["sfx_status"] = f"VERIFIED_PROCEDURAL ({cue_count} cues)"
-    manifest["audio"]["bgm_status"] = "VERIFIED_MIXED" if bgm_mixed else "MISSING_AWAITING_EXTERNAL_FILE"
+    manifest["audio"]["bgm_status"] = "VERIFIED_MIXED_SUNO_DUCKED" if bgm_mixed else "MISSING_AWAITING_EXTERNAL_FILE"
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
     report = {
@@ -243,6 +320,7 @@ def main() -> int:
         "sfx_cues_synthesized": cue_count,
         "sfx_peak_db": round(sfx_peak, 2),
         "bgm_present_and_mixed": bgm_mixed,
+        "bgm_ducked_rms_db": bgm_ducked_rms_db,
         "mix_path": str(mix_path),
         "mix_duration_sec": round(total_samples / SR, 2),
         "mix_peak_db": round(mix_peak, 2),

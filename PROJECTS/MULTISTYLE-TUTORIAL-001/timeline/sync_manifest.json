@@ -21,7 +21,7 @@
     "vo_sample_rate": 48000,
     "vo_status": "VERIFIED_MEASURED",
     "bgm_path": "audio/music/tutorial_bgm.wav",
-    "bgm_status": "MISSING_AWAITING_EXTERNAL_FILE",
+    "bgm_status": "VERIFIED_MIXED_SUNO_DUCKED",
     "sfx_path": "audio/sfx/procedural_sfx.wav",
     "sfx_status": "VERIFIED_PROCEDURAL (31 cues)",
     "mix_path": "audio/mix/tutorial_mix_vo_sfx.wav",
@@ -583,6 +583,6 @@
   "verification_status": {
     "timeline_aligned_to_measured_vo": true,
     "visual_qc_status": "VERIFIED_REPRESENTATIVE_FRAMES",
-    "export_status": "VERIFIED_MP4_VO_SFX_AWAITING_BGM"
+    "export_status": "VERIFIED_FINAL_MP4_VO_SFX_BGM"
   }
 }
