@@ -1,0 +1,19 @@
+Baca dan jalankan seluruh instruksi dalam `MASTER_PROMPTS/Master_Style_Extraction_Prompt_v1.0.md`.
+
+Gunakan video referensi yang saya lampirkan sebagai sumber analisis.
+
+Mode: NEW_STYLE.
+
+Gunakan STYLE-ID berikutnya yang tersedia. Pertahankan seluruh Style Library yang sudah ada.
+
+Identifikasi dan pisahkan animasi yang menjadi target referensi dari rekaman layar, antarmuka software, watermark, dan dokumentasi proses produksi.
+
+Lakukan analisis audiovisual berbasis bukti, ekstraksi identitas gaya, penyusunan 17 modul, serta seluruh Quality Gates.
+
+Gunakan tools dan skills yang sudah tersedia secara efisien. Jangan menginstal tools tambahan tanpa izin.
+
+Hasilkan satu `STYLE_PROFILE.md` yang lengkap, independen, reusable, content-adaptive, dan kompatibel dengan MCD v1.7.
+
+Jangan memulai Proof of Concept, membuat video, mengubah master prompt, atau merevisi profil gaya lainnya.
+
+Laporkan hasil eksekusi dan seluruh keterbatasan analisis dalam bahasa Indonesia.
