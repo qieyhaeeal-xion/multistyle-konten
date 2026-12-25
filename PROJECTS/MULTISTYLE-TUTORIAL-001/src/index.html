@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MULTISTYLE-TUTORIAL-001 — STYLE-002 v1.0 Procedural 2.5D Animation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="viewport-frame">
+    <div class="stage-backdrop-glow"></div>
+
+    <!-- Persistent Workflow Context Rail (CORE-05 shared continuity anchor) -->
+    <header id="context-rail">
+      <div class="rail-brand">
+        <span class="rail-brand-mark"></span>
+        <span>MULTISTYLE KONTEN</span>
+      </div>
+      <nav class="rail-steps" id="rail-steps">
+        <div class="rail-step" data-step="1">01 Topik</div>
+        <span class="rail-arrow">&#8594;</span>
+        <div class="rail-step" data-step="2">02 Style</div>
+        <span class="rail-arrow">&#8594;</span>
+        <div class="rail-step" data-step="3">03 Master Prompt</div>
+        <span class="rail-arrow">&#8594;</span>
+        <div class="rail-step" data-step="4">04 Perencanaan</div>
+        <span class="rail-arrow">&#8594;</span>
+        <div class="rail-step" data-step="5">05 Produksi</div>
+        <span class="rail-arrow">&#8594;</span>
+        <div class="rail-step" data-step="6">06 QC</div>
+      </nav>
+      <div class="rail-badge" id="rail-lock-badge">PROJECT · TUTORIAL-001</div>
+    </header>
+
+    <!-- 2.5D Perspective Stage -->
+    <main id="camera-stage">
+      <section id="scene-sc01" class="scene-layer"></section>
+      <section id="scene-sc02" class="scene-layer"></section>
+      <section id="scene-sc03" class="scene-layer"></section>
+      <section id="scene-sc04" class="scene-layer"></section>
+      <section id="scene-sc05" class="scene-layer"></section>
+      <section id="scene-sc06" class="scene-layer"></section>
+      <section id="scene-sc07" class="scene-layer"></section>
+    </main>
+
+    <!-- Procedural Pointer Cursor (CORE-03) -->
+    <svg id="ui-cursor" viewBox="0 0 28 28" fill="none">
+      <path d="M5 3.5L22.5 14.2L14.2 16.1L10.7 23.8L5 3.5Z" fill="#F8FAFC" stroke="#0B1018" stroke-width="2" stroke-linejoin="round" />
+    </svg>
+  </div>
+
+  <!-- Optional Interactive Preview Controls (only visible with ?preview=1) -->
+  <div id="preview-hud">
+    <button id="btn-play">Play</button>
+    <input id="scrubber" type="range" min="0" max="2759" value="0" />
+    <span id="time-readout" style="font-family: var(--font-mono); min-width: 145px;">00:00.00 / 92.00s</span>
+    <audio id="vo-audio" preload="auto"></audio>
+  </div>
+
+  <script src="assets.js"></script>
+  <script src="timeline_engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+{
+  "project_id": "MULTISTYLE-TUTORIAL-001",
+  "master_prompt": "MCD v1.7",
+  "route": "Google Antigravity",
+  "style": {
+    "style_id": "STYLE-002",
+    "style_version": "1.0",
+    "profile_path": "STYLE_LIBRARY/PAKET_STYLE-002_Animasi-Lirik-Lagu-UI-Kartu-2.5D-Tipografi-Kinetik/STYLE_PROFILE.md",
+    "adaptation_mode": "PARTIAL (characterless dark-slate UI tutorial per approved Style Binding Record)"
+  },
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_sec": 92.0,
+    "total_frames": 2760
+  },
+  "audio": {
+    "vo_path": "audio/vo/tutorial_vo_id.wav",
+    "vo_measured_duration_sec": 90.97,
+    "vo_sample_rate": 48000,
+    "vo_status": "VERIFIED_MEASURED",
+    "bgm_path": "audio/music/tutorial_bgm.wav",
+    "bgm_status": "MISSING_AWAITING_EXTERNAL_FILE",
+    "sfx_path": "audio/sfx/procedural_sfx.wav",
+    "sfx_status": "VERIFIED_PROCEDURAL (31 cues)",
+    "mix_path": "audio/mix/tutorial_mix_vo_sfx.wav",
+    "captions_status": "N/A_DIEGETIC_UI_TEXT_ONLY"
+  },
+  "scenes": [
+    {
+      "scene_id": "SC-01",
+      "beat_ids": [
+        "B-01"
+      ],
+      "title": "Three Connected Components",
+      "start_sec": 0.0,
+      "end_sec": 14.25,
+      "start_frame": 0,
+      "end_frame": 427,
+      "vo_start_sec": 0.15,
+      "vo_end_sec": 13.9,
+      "assets": [
+        "AS-09",
+        "AS-10"
+      ],
+      "camera_intent": "Controlled slow forward dolly with subtle 2.5D plane elevation",
+      "transition_out": {
+        "type": "card_reconfiguration",
+        "start_sec": 13.65,
+        "end_sec": 14.45
+      },
+      "visual_events": [
+        {
+          "t": 0.15,
+          "id": "ev_sc01_header",
+          "desc": "Hero bar typewriter intro: Multistyle Konten"
+        },
+        {
+          "t": 4.9,
+          "id": "ev_sc01_frame",
+          "desc": "System container activates for 3 connected modules"
+        },
+        {
+          "t": 7.3,
+          "id": "ev_sc01_c1",
+          "desc": "Card 1 enters: Gaya Visual"
+        },
+        {
+          "t": 8.6,
+          "id": "ev_sc01_c2",
+          "desc": "Card 2 enters: Perencanaan Kreatif"
+        },
+        {
+          "t": 10.0,
+          "id": "ev_sc01_c3",
+          "desc": "Card 3 enters: Proses Produksi"
+        },
+        {
+          "t": 11.2,
+          "id": "ev_sc01_links",
+          "desc": "AS-09 workflow connectors link all three cards"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "t": 7.3,
+          "type": "card_enter",
+          "gain": 0.24
+        },
+        {
+          "t": 8.6,
+          "type": "card_enter",
+          "gain": 0.24
+        },
+        {
+          "t": 10.0,
+          "type": "card_enter",
+          "gain": 0.24
+        },
+        {
+          "t": 11.2,
+          "type": "transition_soft",
+          "gain": 0.22
+        }
+      ],
+      "music_cue": "AWAITING_EXTERNAL_BGM (planned gentle intro fade-in 0.0-2.0s)"
+    },
+    {
+      "scene_id": "SC-02",
+      "beat_ids": [
+        "B-02"
+      ],
+      "title": "Topic and Audience",
+      "start_sec": 14.25,
+      "end_sec": 25.3,
+      "start_frame": 428,
+      "end_frame": 758,
+      "vo_start_sec": 14.6,
+      "vo_end_sec": 24.85,
+      "assets": [
+        "AS-01",
+        "AS-02",
+        "AS-09",
+        "AS-10"
+      ],
+      "camera_intent": "Lateral camera glide with subtle perspective shift between Beginner and Experienced treatments",
+      "transition_out": {
+        "type": "depth_push",
+        "start_sec": 24.7,
+        "end_sec": 25.5
+      },
+      "visual_events": [
+        {
+          "t": 14.6,
+          "id": "ev_sc02_topic",
+          "desc": "AS-01 Topic Card appears with active project topic"
+        },
+        {
+          "t": 16.0,
+          "id": "ev_sc02_aud",
+          "desc": "AS-02 Audience Card enters linked from Topic Card"
+        },
+        {
+          "t": 18.4,
+          "id": "ev_sc02_beginner",
+          "desc": "Pemula mode highlights with step-by-step visual treatment"
+        },
+        {
+          "t": 22.0,
+          "id": "ev_sc02_advanced",
+          "desc": "Berpengalaman mode highlights with technical workflow treatment"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "t": 14.3,
+          "type": "transition_soft",
+          "gain": 0.22
+        },
+        {
+          "t": 15.0,
+          "type": "card_enter",
+          "gain": 0.22
+        },
+        {
+          "t": 18.4,
+          "type": "select_tap",
+          "gain": 0.26
+        },
+        {
+          "t": 22.0,
+          "type": "select_tap",
+          "gain": 0.26
+        }
+      ],
+      "music_cue": "AWAITING_EXTERNAL_BGM (planned steady ducked bed)"
+    },
+    {
+      "scene_id": "SC-03",
+      "beat_ids": [
+        "B-03"
+      ],
+      "title": "Style Library",
+      "start_sec": 25.3,
+      "end_sec": 36.3,
+      "start_frame": 759,
+      "end_frame": 1088,
+      "vo_start_sec": 25.7,
+      "vo_end_sec": 36.0,
+      "assets": [
+        "AS-03",
+        "AS-09",
+        "AS-10"
+      ],
+      "camera_intent": "Gentle push into Style Library grid, focusing on selected STYLE-002 card",
+      "transition_out": {
+        "type": "selected_card_morph",
+        "start_sec": 35.7,
+        "end_sec": 36.5
+      },
+      "visual_events": [
+        {
+          "t": 25.7,
+          "id": "ev_sc03_lib",
+          "desc": "AS-03 Style Library opens with 5 abstract original style profiles"
+        },
+        {
+          "t": 28.6,
+          "id": "ev_sc03_select",
+          "desc": "Cursor selects STYLE-002 (2.5D UI Cards)"
+        },
+        {
+          "t": 30.6,
+          "id": "ev_sc03_rules",
+          "desc": "Reusable traits expand without copying reference content"
+        },
+        {
+          "t": 33.4,
+          "id": "ev_sc03_bind",
+          "desc": "AS-09 connector links STYLE-002 to active project"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "t": 25.35,
+          "type": "transition_soft",
+          "gain": 0.24
+        },
+        {
+          "t": 28.6,
+          "type": "select_tap",
+          "gain": 0.28
+        },
+        {
+          "t": 33.4,
+          "type": "card_enter",
+          "gain": 0.22
+        }
+      ],
+      "music_cue": "AWAITING_EXTERNAL_BGM (planned steady ducked bed)"
+    },
+    {
+      "scene_id": "SC-04",
+      "beat_ids": [
+        "B-04"
+      ],
+      "title": "Master Prompt Selection",
+      "start_sec": 36.3,
+      "end_sec": 48.1,
+      "start_frame": 1089,
+      "end_frame": 1442,
+      "vo_start_sec": 36.6,
+      "vo_end_sec": 47.7,
+      "assets": [
+        "AS-04",
+        "AS-09",
+        "AS-10"
+      ],
+      "camera_intent": "Balanced perspective shelf sweeping focus across MCD, MVCD, MSE then locking on MCD",
+      "transition_out": {
+        "type": "forward_push_workspace",
+        "start_sec": 47.45,
+        "end_sec": 48.3
+      },
+      "visual_events": [
+        {
+          "t": 36.6,
+          "id": "ev_sc04_cards",
+          "desc": "AS-04 presents MCD, MVCD, and MSE Master Prompt cards"
+        },
+        {
+          "t": 39.5,
+          "id": "ev_sc04_mcd",
+          "desc": "Spotlight MCD \u2014 Animasi Umum"
+        },
+        {
+          "t": 42.0,
+          "id": "ev_sc04_mvcd",
+          "desc": "Spotlight MVCD \u2014 Music Video"
+        },
+        {
+          "t": 44.1,
+          "id": "ev_sc04_mse",
+          "desc": "Spotlight MSE \u2014 Ekstraksi Gaya Referensi"
+        },
+        {
+          "t": 46.2,
+          "id": "ev_sc04_lock",
+          "desc": "Select MCD for tutorial while dimming other cards"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "t": 36.35,
+          "type": "transition_soft",
+          "gain": 0.22
+        },
+        {
+          "t": 39.5,
+          "type": "card_enter",
+          "gain": 0.22
+        },
+        {
+          "t": 42.0,
+          "type": "card_enter",
+          "gain": 0.22
+        },
+        {
+          "t": 44.1,
+          "type": "card_enter",
+          "gain": 0.22
+        },
+        {
+          "t": 46.2,
+          "type": "select_tap",
+          "gain": 0.28
+        }
+      ],
+      "music_cue": "AWAITING_EXTERNAL_BGM (planned steady ducked bed)"
+    },
+    {
+      "scene_id": "SC-05",
+      "beat_ids": [
+        "B-05",
+        "B-06"
+      ],
+      "title": "Creative Planning to Execution Document",
+      "start_sec": 48.1,
+      "end_sec": 64.8,
+      "start_frame": 1443,
+      "end_frame": 1943,
+      "vo_start_sec": 48.45,
+      "vo_end_sec": 64.5,
+      "assets": [
+        "AS-05",
+        "AS-06",
+        "AS-09",
+        "AS-10"
+      ],
+      "camera_intent": "Focused workspace dolly; subtle shift right as five locked sections converge into AS-06 Execution Document",
+      "transition_out": {
+        "type": "document_handoff",
+        "start_sec": 64.2,
+        "end_sec": 65.2
+      },
+      "visual_events": [
+        {
+          "t": 48.45,
+          "id": "ev_sc05_ws",
+          "desc": "AS-05 Creative Planning Workspace opens (MCD \u00b7 ChatGPT)"
+        },
+        {
+          "t": 52.0,
+          "id": "ev_sc05_konsep",
+          "desc": "Module 1 active: Konsep"
+        },
+        {
+          "t": 53.0,
+          "id": "ev_sc05_naskah",
+          "desc": "Module 2 active: Naskah"
+        },
+        {
+          "t": 53.9,
+          "id": "ev_sc05_visual",
+          "desc": "Module 3 active: Visual"
+        },
+        {
+          "t": 54.8,
+          "id": "ev_sc05_gerakan",
+          "desc": "Module 4 active: Gerakan"
+        },
+        {
+          "t": 55.7,
+          "id": "ev_sc05_audio",
+          "desc": "Module 5 active: Audio"
+        },
+        {
+          "t": 59.4,
+          "id": "ev_sc05_approve",
+          "desc": "All 5 planning modules marked Disetujui"
+        },
+        {
+          "t": 61.2,
+          "id": "ev_sc05_doc",
+          "desc": "AS-09 converges modules into AS-06 Execution Document"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "t": 48.15,
+          "type": "transition_soft",
+          "gain": 0.24
+        },
+        {
+          "t": 52.0,
+          "type": "card_enter",
+          "gain": 0.2
+        },
+        {
+          "t": 54.8,
+          "type": "card_enter",
+          "gain": 0.2
+        },
+        {
+          "t": 59.4,
+          "type": "select_tap",
+          "gain": 0.26
+        },
+        {
+          "t": 61.2,
+          "type": "doc_whoosh",
+          "gain": 0.3
+        }
+      ],
+      "music_cue": "AWAITING_EXTERNAL_BGM (planned subtle build at document convergence)"
+    },
+    {
+      "scene_id": "SC-06",
+      "beat_ids": [
+        "B-07"
+      ],
+      "title": "Antigravity Implementation",
+      "start_sec": 64.8,
+      "end_sec": 76.85,
+      "start_frame": 1944,
+      "end_frame": 2305,
+      "vo_start_sec": 65.05,
+      "vo_end_sec": 76.55,
+      "assets": [
+        "AS-06",
+        "AS-07",
+        "AS-09",
+        "AS-10"
+      ],
+      "camera_intent": "Document glides into AS-07 Antigravity workspace; controlled orbital framing over layered construction",
+      "transition_out": {
+        "type": "controlled_pullback",
+        "start_sec": 76.2,
+        "end_sec": 77.1
+      },
+      "visual_events": [
+        {
+          "t": 64.8,
+          "id": "ev_sc06_handoff",
+          "desc": "AS-06 Execution Document docks into AS-07 Antigravity workspace"
+        },
+        {
+          "t": 68.2,
+          "id": "ev_sc06_profile",
+          "desc": "Style Profile (STYLE-002 v1.0) docks alongside AS-06"
+        },
+        {
+          "t": 69.8,
+          "id": "ev_sc06_audio",
+          "desc": "Audio asset (tutorial_vo_id.wav) connects to workspace"
+        },
+        {
+          "t": 71.4,
+          "id": "ev_sc06_build",
+          "desc": "Layered 2.5D visual stack and canonical timeline construct smoothly"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "t": 64.85,
+          "type": "doc_whoosh",
+          "gain": 0.3
+        },
+        {
+          "t": 68.2,
+          "type": "card_enter",
+          "gain": 0.22
+        },
+        {
+          "t": 69.8,
+          "type": "card_enter",
+          "gain": 0.22
+        },
+        {
+          "t": 71.4,
+          "type": "select_tap",
+          "gain": 0.24
+        }
+      ],
+      "music_cue": "AWAITING_EXTERNAL_BGM (planned steady ducked bed)"
+    },
+    {
+      "scene_id": "SC-07",
+      "beat_ids": [
+        "B-08"
+      ],
+      "title": "Quality Control and Connected System",
+      "start_sec": 76.85,
+      "end_sec": 92.0,
+      "start_frame": 2306,
+      "end_frame": 2759,
+      "vo_start_sec": 77.15,
+      "vo_end_sec": 90.62,
+      "assets": [
+        "AS-08",
+        "AS-09",
+        "AS-10"
+      ],
+      "camera_intent": "Pullback revealing 4-item QC checklist, then resolving into full connected 3-part system with calm ending hold",
+      "transition_out": {
+        "type": "ending_hold",
+        "start_sec": 90.62,
+        "end_sec": 92.0
+      },
+      "visual_events": [
+        {
+          "t": 76.85,
+          "id": "ev_sc07_qc",
+          "desc": "AS-08 Quality-Control Checklist enters"
+        },
+        {
+          "t": 78.0,
+          "id": "ev_sc07_q1",
+          "desc": "Check item 1: Sinkronisasi Audio"
+        },
+        {
+          "t": 79.6,
+          "id": "ev_sc07_q2",
+          "desc": "Check item 2: Keterbacaan Teks"
+        },
+        {
+          "t": 80.8,
+          "id": "ev_sc07_q3",
+          "desc": "Check item 3: Gerakan"
+        },
+        {
+          "t": 81.8,
+          "id": "ev_sc07_q4",
+          "desc": "Check item 4: Hasil Render"
+        },
+        {
+          "t": 84.2,
+          "id": "ev_sc07_ready",
+          "desc": "Completion target banner: Siap Dipublikasikan"
+        },
+        {
+          "t": 86.4,
+          "id": "ev_sc07_finale",
+          "desc": "Resolved connected 3-part workflow system + closing hold"
+        }
+      ],
+      "sfx_cues": [
+        {
+          "t": 76.9,
+          "type": "transition_soft",
+          "gain": 0.22
+        },
+        {
+          "t": 78.0,
+          "type": "card_enter",
+          "gain": 0.2
+        },
+        {
+          "t": 79.6,
+          "type": "card_enter",
+          "gain": 0.2
+        },
+        {
+          "t": 80.8,
+          "type": "card_enter",
+          "gain": 0.2
+        },
+        {
+          "t": 81.8,
+          "type": "card_enter",
+          "gain": 0.2
+        },
+        {
+          "t": 84.2,
+          "type": "confirm_chime",
+          "gain": 0.3
+        }
+      ],
+      "music_cue": "AWAITING_EXTERNAL_BGM (planned gentle fade-out 89.5-92.0s)"
+    }
+  ],
+  "verification_status": {
+    "timeline_aligned_to_measured_vo": true,
+    "visual_qc_status": "VERIFIED_REPRESENTATIVE_FRAMES",
+    "export_status": "VERIFIED_MP4_VO_SFX_AWAITING_BGM"
+  }
+}
