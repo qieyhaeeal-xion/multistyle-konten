@@ -1,0 +1,13 @@
+Membuat animasi dengan bantuan AI tidak harus dimulai dari menulis kode. Dengan sistem Multistyle Konten, kita bisa memisahkan gaya visual, perencanaan kreatif, dan proses produksi menjadi tiga bagian yang saling terhubung.
+
+Pertama, tentukan topik dan siapa yang akan menonton. Sebuah tutorial untuk pemula tentu membutuhkan pendekatan yang berbeda dari konten yang ditujukan untuk pengguna berpengalaman.
+
+Selanjutnya, pilih gaya visual dari Style Library. Setiap style memiliki karakteristik dan aturan yang dapat digunakan kembali, tanpa harus menyalin isi dari video referensinya.
+
+Setelah itu, pilih Master Prompt sesuai jenis konten. MCD digunakan untuk animasi umum, MVCD untuk music video, dan MSE untuk mengekstrak gaya dari referensi.
+
+Dalam project ini, kita menggunakan MCD di ChatGPT. Di sinilah konsep, naskah, visual, gerakan, dan audio direncanakan sebelum masuk ke tahap produksi. Setelah seluruh perencanaan disetujui, sistem menghasilkan execution prompt yang siap digunakan.
+
+Execution prompt tersebut kemudian diberikan kepada Antigravity, bersama style profile dan aset audio yang diperlukan. Antigravity mengimplementasikan animasi berdasarkan keputusan kreatif yang sudah dikunci.
+
+Terakhir, periksa sinkronisasi audio, keterbacaan teks, gerakan, dan hasil render. Jika semuanya sesuai, video siap dipublikasikan. Satu sistem, berbagai gaya, tanpa mengulang proses kreatif dari awal.

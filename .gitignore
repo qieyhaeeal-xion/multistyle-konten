@@ -1,0 +1,13 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python virtual environments & cache
+.venv/
+.venv-tts/
+__pycache__/
+*.pyc
+
+# Generated TTS audio
+tts_output/
